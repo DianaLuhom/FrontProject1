@@ -1,0 +1,24 @@
+.details-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.details-page img {
+  width: 100%;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.details-text {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: #1976d2;
+  font-weight: bold;
+}

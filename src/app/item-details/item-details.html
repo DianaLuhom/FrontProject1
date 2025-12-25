@@ -1,0 +1,23 @@
+<div *ngIf="item; else notFound" class="details-page">
+
+  <a routerLink="/items" class="back-link">
+    ← Назад до списку
+  </a>
+
+  <h1>{{ item.title }}</h1>
+
+  <img [src]="item.image" alt="{{ item.title }}">
+
+  <p class="details-text">
+    {{ item.details }}
+  </p>
+
+  <div class="category">
+    Категорія: <strong>{{ item.category }}</strong>
+  </div>
+
+</div>
+
+<ng-template #notFound>
+  <p>Елемент не знайдено</p>
+</ng-template>

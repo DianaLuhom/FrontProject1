@@ -1,16 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
-import { ItemsListComponent } from '../items-list/items-list';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [
-    Header,
-    Footer,
-    ItemsListComponent
-  ],
+  imports: [RouterOutlet, Header, Footer],
   templateUrl: './layout.html',
   styleUrls: ['./layout.css']
 })

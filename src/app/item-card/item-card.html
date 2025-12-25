@@ -1,18 +1,8 @@
-<div class="card"
-     [ngClass]="{
-       'health': item.category === 'Здоровʼя',
-       'organize': item.category === 'Організація'
-     }">
-
+<div class="card">
   <img [src]="item.image" alt="{{ item.title }}">
 
   <h3>{{ item.title }}</h3>
   <p>{{ item.description }}</p>
-  <span class="category">{{ item.category }}</span>
 
-  <div class="badge" *ngIf="item.category === 'Здоровʼя'">
-    Рекомендовано
-  </div>
-
-  <button (click)="onDetails()">Детальніше</button>
+  <a [routerLink]="['/items', item.id]" class="details-link">Детальніше</a>
 </div>
