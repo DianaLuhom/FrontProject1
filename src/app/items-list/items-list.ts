@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ItemCardComponent } from '../item-card/item-card';
 import { Advice } from '../shared/models/advice.model';
+import { DataService } from '../shared/data.service';
 
 @Component({
   selector: 'app-items-list',
@@ -11,34 +12,18 @@ import { Advice } from '../shared/models/advice.model';
   templateUrl: './items-list.html',
   styleUrls: ['./items-list.css']
 })
-export class ItemsListComponent {
+export class ItemsListComponent implements OnInit {
 
-  adviceList: Advice[] = [
-    {
-      id: 1,
-      title: 'Плануйте свій день',
-      description: 'Складіть список справ на ранок.',
-      category: 'Організація',
-      image: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe'
-    },
-    {
-      id: 2,
-      title: 'Пийте більше води',
-      description: 'Регулярне споживання води покращує самопочуття.',
-      category: 'Здоровʼя',
-      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504'
-    },
-    {
-      id: 3,
-      title: 'Провітрюйте кімнату',
-      description: 'Свіже повітря допомагає краще концентруватися.',
-      category: 'Побут',
-      image: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb'
-    }
-  ];
-
-  filteredList: Advice[] = this.adviceList;
+  adviceList: Advice[] = [];
+  filteredList: Advice[] = [];
   searchText: string = '';
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit(): void {
+    this.adviceList = this.dataService.getItems();
+    this.filteredList = this.adviceList;
+  }
 
   onItemSelected(item: Advice): void {
     console.log('Обраний елемент:', item);
