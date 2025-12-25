@@ -1,8 +1,8 @@
-<div class="card">
+<div class="card" appHoverHighlight>
   <img [src]="item.image" alt="{{ item.title }}">
 
   <h3>{{ item.title }}</h3>
-  <p>{{ item.description }}</p>
+  <p>{{ item.description | shortText:80 }}</p>
 
   <a [routerLink]="['/items', item.id]" class="details-link">Детальніше</a>
 </div>
