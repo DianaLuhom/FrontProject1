@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import { ItemCardComponent } from '../item-card/item-card';
 import { Advice } from '../shared/models/advice.model';
 import { DataService } from '../shared/data.service';
@@ -12,26 +13,32 @@ import { DataService } from '../shared/data.service';
   templateUrl: './items-list.html',
   styleUrls: ['./items-list.css']
 })
-export class ItemsListComponent implements OnInit {
+export class ItemsListComponent implements OnInit, OnDestroy {
 
-  adviceList: Advice[] = [];
-  filteredList: Advice[] = [];
+  items: Advice[] = [];
   searchText: string = '';
+
+  private subscription!: Subscription;
 
   constructor(private dataService: DataService) {}
 
   ngOnInit(): void {
-    this.adviceList = this.dataService.getItems();
-    this.filteredList = this.adviceList;
+    this.subscription = this.dataService.items$.subscribe(data => {
+      this.items = data;
+    });
+  }
+
+  onSearch(): void {
+    this.dataService.filterItems(this.searchText);
   }
 
   onItemSelected(item: Advice): void {
     console.log('Обраний елемент:', item);
   }
 
-  filterList(): void {
-    this.filteredList = this.adviceList.filter(item =>
-      item.title.toLowerCase().includes(this.searchText.toLowerCase())
-    );
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 }

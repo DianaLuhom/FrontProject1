@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Advice } from './models/advice.model';
 
 @Injectable({
@@ -30,7 +31,19 @@ export class DataService {
     }
   ];
 
-  getItems(): Advice[] {
-    return this.items;
+  private itemsSubject = new BehaviorSubject<Advice[]>(this.items);
+  items$ = this.itemsSubject.asObservable();
+
+
+  getItems(): Observable<Advice[]> {
+    return of(this.items);
+  }
+
+
+  filterItems(searchText: string): void {
+    const filtered = this.items.filter(item =>
+      item.title.toLowerCase().includes(searchText.toLowerCase())
+    );
+    this.itemsSubject.next(filtered);
   }
 }
