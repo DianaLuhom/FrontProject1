@@ -1,11 +1,38 @@
-.items-container {
+.items-header {
   display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
-input {
+.items-header h2 {
+  margin: 0;
+}
+
+.add-btn {
+  padding: 8px 14px;
+  background-color: #0b3c6d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background-color: #072d52;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
   margin-bottom: 20px;
-  padding: 6px;
-  width: 300px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.items-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }

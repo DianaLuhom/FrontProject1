@@ -1,0 +1,49 @@
+<h2>Додати новий елемент</h2>
+
+<form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+
+  <label>
+    Назва
+    <input type="text" formControlName="title">
+  </label>
+  <div class="error" ngIf="itemForm.get('title')?.touched && itemForm.get('title')?.invalid">
+    Назва обовʼязкова
+  </div>
+
+  <label>
+    Короткий опис
+    <textarea formControlName="description"></textarea>
+  </label>
+  <div class="error"ngIf="itemForm.get('description')?.touched && itemForm.get('description')?.invalid">
+    Мінімум 10 символів
+  </div>
+
+  <label>
+    Детальний опис
+    <textarea formControlName="details"></textarea>
+  </label>
+  <div class="error" ngIf="itemForm.get('details')?.touched && itemForm.get('details')?.invalid">
+    Поле обовʼязкове
+  </div>
+
+  <label>
+    Категорія
+    <input type="text" formControlName="category">
+  </label>
+  <div class="error"ngIf="itemForm.get('category')?.touched && itemForm.get('category')?.invalid">
+    Поле обовʼязкове
+  </div>
+
+  <label>
+    Посилання на зображення
+    <input type="text" formControlName="image">
+  </label>
+  <div class="error" *ngIf="itemForm.get('image')?.touched && itemForm.get('image')?.invalid">
+    Поле обовʼязкове
+  </div>
+
+  <button type="submit" [disabled]="itemForm.invalid">
+    Зберегти
+  </button>
+
+</form>

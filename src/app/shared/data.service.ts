@@ -51,4 +51,13 @@ export class DataService {
     );
     this.itemsSubject.next(filtered);
   }
+  addItem(item: any): void {
+    const newItem = {
+      ...item,
+      id: Date.now()
+    };
+
+    this.items.push(newItem);
+    this.itemsSubject.next(this.items);
+  }
 }
