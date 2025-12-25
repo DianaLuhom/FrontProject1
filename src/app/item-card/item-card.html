@@ -11,6 +11,8 @@
   <span class="category">{{ item.category }}</span>
 
   <div class="badge" *ngIf="item.category === 'Здоровʼя'">
-    ⭐ Рекомендовано!
+    Рекомендовано
   </div>
+
+  <button (click)="onDetails()">Детальніше</button>
 </div>

@@ -1,5 +1,11 @@
 .items-container {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
+}
+
+input {
+  margin-bottom: 20px;
+  padding: 6px;
+  width: 300px;
 }

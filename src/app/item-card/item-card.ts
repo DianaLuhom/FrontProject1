@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Advice } from '../shared/models/advice.model';
 
@@ -10,5 +10,12 @@ import { Advice } from '../shared/models/advice.model';
   styleUrls: ['./item-card.css']
 })
 export class ItemCardComponent {
+
   @Input() item!: Advice;
+
+  @Output() selectItem = new EventEmitter<Advice>();
+
+  onDetails(): void {
+    this.selectItem.emit(this.item);
+  }
 }

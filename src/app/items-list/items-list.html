@@ -1,6 +1,15 @@
+<input
+  type="text"
+  placeholder="Пошук..."
+  [(ngModel)]="searchText"
+  (ngModelChange)="filterList()"
+/>
+
 <div class="items-container">
   <app-item-card
-    *ngFor="let item of adviceList"
-    [item]="item">
+    *ngFor="let item of filteredList"
+    [item]="item"
+    (selectItem)="onItemSelected($event)">
   </app-item-card>
 </div>
+

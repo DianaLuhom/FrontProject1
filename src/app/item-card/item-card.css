@@ -1,62 +1,30 @@
 .card {
-  padding: 15px;
-  border-radius: 10px;
-  background: #fff7d1;
-  border: 1px solid #e5c36b;
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 8px;
   width: 260px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .card img {
   width: 100%;
-  height: 150px;
-  border-radius: 8px;
-  object-fit: cover;
-  margin-bottom: 10px;
+  border-radius: 6px;
 }
 
-.card h3 {
-  margin: 5px 0;
-  font-size: 18px;
+.health {
+  border-color: green;
 }
 
-.card p {
-  margin: 0 0 8px;
-  font-size: 14px;
-}
-
-.category {
-  font-size: 12px;
-  color: #666;
-}
-.card {
-  border-radius: 12px;
-  padding: 15px;
-  background: #fff;
-  border: 2px solid #ccc;
-  margin: 15px;
-  width: 280px;
-}
-
-.card.health {
-  border-color: #3cb371;
-  background: #eaffea;
-}
-
-.card.organize {
-  border-color: #1e90ff;
-  background: #e7f1ff;
+.organize {
+  border-color: blue;
 }
 
 .badge {
+  color: green;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+button {
   margin-top: 10px;
-  padding: 5px 10px;
-  background: gold;
-  border-radius: 6px;
-  display: inline-block;
+  padding: 6px 12px;
 }
